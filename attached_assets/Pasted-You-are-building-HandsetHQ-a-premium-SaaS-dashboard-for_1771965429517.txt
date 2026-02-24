@@ -1,0 +1,333 @@
+You are building HandsetHQ — a premium SaaS dashboard for second-hand mobile shop owners and their employees to manage inventory, sales, repairs, and analytics.
+
+TECH STACK:
+- React + Vite
+- Tailwind CSS
+- Framer Motion (subtle animations only)
+- React Router v6
+- Lucide React (icons only, no other icon libraries)
+- Recharts (for analytics charts)
+- All data is MOCK DATA — no backend, no API calls
+
+DESIGN PHILOSOPHY:
+- Inspired by Linear.app + Vercel dashboard + Razorpay
+- Near-black #0A0A0A background
+- White/gray text hierarchy
+- Single accent color: #2563EB (blue) — used sparingly
+- NO gradients, NO glassmorphism, NO purple, NO glowing effects
+- NO decorative elements — every pixel must serve a function
+- Typography does the heavy lifting
+- Subtle animations ONLY: 150-200ms transitions, smooth page mounts, micro-interactions on buttons/inputs
+- Data-dense but not cluttered
+- Looks like a real product built by a serious team — NOT AI-generated
+
+ANIMATIONS RULES:
+- Page transitions: fade + slight upward slide, 150ms
+- Buttons: scale 0.98 on press, no color flash
+- Tables: rows fade in staggered on load
+- Modals: scale from 0.96 to 1, 150ms
+- NO bouncing, NO spring physics, NO floating elements
+- Framer Motion only where it adds perceived performance, not decoration
+
+TYPOGRAPHY:
+- Font: Inter (import from Google Fonts)
+- Sizes: strict hierarchy — 24px headings, 14px body, 12px labels
+- Weight: 600 for headings, 400 for body, 500 for labels
+- NO decorative fonts
+
+COLOR SYSTEM:
+- Background: #0A0A0A
+- Surface: #141414
+- Border: #1F1F1F
+- Text primary: #FFFFFF
+- Text secondary: #6B7280
+- Accent: #2563EB
+- Success: #16A34A
+- Warning: #D97706
+- Danger: #DC2626
+- All colors strictly from this palette — no exceptions
+
+---
+
+BUILD THESE SCREENS WITH MOCK DATA:
+
+MOCK DATA TO USE THROUGHOUT:
+Shop name: "Sharma Mobile Store"
+Owner: Rajesh Sharma
+Employees: Amit Kumar, Priya Singh
+Devices in stock: 24
+Recent sales: 8 this week
+Mock devices: iPhone 13 (Grade A), Samsung S21 (Grade B), Redmi Note 11 (Grade C), OnePlus 9 (Grade A), Vivo V23 (Grade B)
+
+---
+
+SCREEN 1: LOGIN PAGE
+- HandsetHQ logo (wordmark only, clean sans-serif, no icon)
+- "Welcome back" heading
+- User ID + Password fields
+- Login button (blue accent)
+- Role selector: Owner / Employee (subtle toggle, not a dropdown)
+- No signup link — this is invite-only SaaS
+- Minimal, centered layout, dark background
+
+---
+
+SCREEN 2: OWNER DASHBOARD (main landing after login)
+Left sidebar navigation with these items:
+- Dashboard (home icon)
+- Inventory
+- Intake (add device)
+- Sales
+- Repairs
+- Analytics
+- Employees
+- Settings
+Sidebar: #0F0F0F background, active item has blue left border + slightly lighter background, no icons with color fills
+
+Top bar:
+- "Good morning, Rajesh" 
+- Shop name: Sharma Mobile Store
+- Notification bell (show 2 unread)
+- Profile avatar (initials based)
+
+Dashboard content — 4 stat cards in a row:
+- Devices in Stock: 24
+- Sales This Week: 8
+- Revenue This Week: ₹84,000
+- Avg Margin This Week: 28%
+Cards: #141414 background, subtle #1F1F1F border, no shadow, number in 32px white, label in 12px gray
+
+Below stats — two columns:
+LEFT: Recent Activity feed (last 6 actions)
+- "Amit Kumar sold iPhone 13 for ₹18,000" — 2 hours ago
+- "New intake: Samsung S21 added" — 4 hours ago
+- "Repair completed: OnePlus 9" — yesterday
+- "Priya Singh sold Redmi Note 11 for ₹9,500" — yesterday
+- "New intake: Vivo V23 added" — 2 days ago
+- "Repair started: iPhone 12" — 2 days ago
+
+RIGHT: Stale Inventory Alerts
+- Devices not sold in 15+ days flagged in warning amber
+- Show 3 mock devices with days count and suggested action
+
+---
+
+SCREEN 3: INVENTORY LIST (Owner view)
+Full page table with these columns:
+IMEI | Device | Grade | Buy Price | Repair Cost | Total Cost | Sell Price | Margin | Days in Stock | Status | Actions
+
+Status options: In Stock / Under Repair / Sold
+Actions: View / Edit / Mark as Sold
+
+Above table:
+- Search bar
+- Filter by: Brand / Grade / Status / Days in stock
+- "Add Device" button (blue, top right)
+- Total count: "24 devices"
+
+Table rows use mock data — minimum 8 rows with varied data
+Grades shown as badges: A (green), B (blue), C (amber), D (red)
+Margin shown as percentage with color — green if >25%, amber if 15-25%, red if <15%
+Rows: hover state #1A1A1A, staggered fade-in animation on load
+
+---
+
+SCREEN 4: DEVICE DETAIL PAGE (click any device)
+Full device profile:
+
+TOP SECTION:
+- Device name + model as heading
+- Grade badge
+- Status badge
+- IMEI number
+- Days in inventory
+
+TWO COLUMN LAYOUT:
+LEFT COLUMN — Device Info:
+- Brand, Model, Storage, Color
+- Accessories included (charger, box, earphones — checkboxes)
+- Condition checklist results:
+  * Screen: No scratches ✓
+  * Battery health: 87% ✓
+  * Camera: Working ✓
+  * Body: Minor dents ⚠
+  * Buttons: All working ✓
+  * Charging port: Working ✓
+
+RIGHT COLUMN — Financial Info (owner only):
+- Buy price: ₹12,000
+- Repair costs: ₹800 (show itemized)
+- Total cost basis: ₹12,800
+- Set sell price: ₹18,000
+- Margin: ₹5,200 (28.9%)
+- Max employee discount: ₹500
+
+BOTTOM SECTION:
+- Seller info: Aadhaar last 4 digits (masked: XXXX-XXXX-4521), Name, Phone
+- Repair history timeline
+- Full audit log of all actions on this device
+
+---
+
+SCREEN 5: DEVICE INTAKE FORM (Add new device)
+Multi-step form — 3 steps with progress indicator at top
+
+STEP 1 — Seller Identity:
+- Seller full name
+- Phone number
+- Aadhaar number (masked input, shows XXXX-XXXX-1234 format)
+- Photo capture button (camera icon, shows placeholder)
+- "Aadhaar Verified" toggle (manual for now)
+
+STEP 2 — Device Details:
+- Brand (dropdown: Apple, Samsung, OnePlus, Xiaomi, Vivo, Oppo, Realme, Others)
+- Model (text input)
+- IMEI number (with "Scan" button placeholder)
+- Storage (dropdown: 32GB, 64GB, 128GB, 256GB, 512GB)
+- Color
+- Accessories (checkboxes: Original Charger, Original Box, Earphones, Back Cover)
+
+Condition Grading Checklist:
+- Screen condition (Perfect / Minor scratches / Cracked)
+- Battery health % (number input)
+- Front camera (Working / Not working / Issues)
+- Rear camera (Working / Not working / Issues)
+- Body condition (Perfect / Minor dents / Major damage)
+- All buttons working (Yes / Partially / No)
+- Charging port (Working / Issues)
+- Speaker/Mic (Working / Issues)
+
+Auto Grade calculation shown live:
+"Based on your inputs: Grade B"
+Show grade logic: "Screen minor scratches and body dents → cannot be Grade A"
+
+STEP 3 — Pricing:
+- Cashify reference price: ₹11,200 (mock)
+- Your last sale price for same model: ₹17,500 (mock)
+- Suggested buy range: ₹10,000 — ₹12,000 (mock)
+- Buy price input (owner sets this)
+- Notes field
+- "Add to Inventory" button
+
+---
+
+SCREEN 6: SALES FLOW
+Step 1 — Select device from inventory (searchable list, shows model + grade + sell price)
+Step 2 — Buyer details: Name, Phone number, Payment method (Cash / UPI)
+Step 3 — Price confirmation:
+- Locked sell price shown
+- Discount field (limited to max discount set by owner)
+- Final price calculated live
+- Warranty period (None / 3 days / 7 days / 15 days / 1 month)
+Step 4 — Confirmation screen with receipt preview + "Generate Receipt PDF" button
+
+---
+
+SCREEN 7: REPAIRS
+Table of all repair jobs:
+Device | IMEI | Issue | Parts Used | Labor Cost | Total Cost | Status | Assigned To | Started | Completed
+
+Status badges: Pending (gray) / In Progress (blue) / Completed (green)
+"Add Repair Job" button opens a modal:
+- Select device from inventory
+- Issue description
+- Parts used (add multiple rows: part name + cost)
+- Labor cost
+- Assigned to (employee dropdown)
+- Expected completion date
+
+---
+
+SCREEN 8: ANALYTICS
+Date range selector: This Week / This Month / Last Month / Custom
+
+Row 1 — 4 KPI cards:
+- Total Revenue: ₹1,84,000
+- Total Profit: ₹51,520
+- Devices Sold: 22
+- Avg Days to Sell: 11 days
+
+Row 2 — Two charts side by side:
+- LEFT: Bar chart — Revenue vs Profit by week (last 4 weeks) using Recharts
+- RIGHT: Donut chart — Sales by brand (Apple 35%, Samsung 28%, Others 37%)
+
+Row 3 — Two tables:
+- LEFT: Best performing models (Model | Units Sold | Avg Margin | Avg Days to Sell)
+- RIGHT: Employee performance (Name | Units Sold | Revenue Generated)
+
+---
+
+SCREEN 9: EMPLOYEE MANAGEMENT
+Table: Name | User ID | Role | Status | Last Active | Actions (Edit / Deactivate)
+"Add Employee" button → modal with: Name, User ID, Password, Role
+
+---
+
+SCREEN 10: SETTINGS
+Sections:
+- Shop Info (name, address, phone)
+- Stale inventory alert threshold (days — default 15)
+- WhatsApp notifications toggle (owner phone number)
+- Max default discount % 
+- Warranty options (configure which options appear)
+- Change password
+
+---
+
+EMPLOYEE VIEW (separate role, same app, different routing):
+
+EMPLOYEE DASHBOARD:
+- Simplified — no financials
+- Shows: Devices available to sell (count), My sales today, My sales this week
+- No sidebar analytics, no employee management, no settings
+
+EMPLOYEE INVENTORY VIEW:
+- Same table but HIDDEN columns: Buy Price, Repair Cost, Total Cost, Margin
+- Shows: Device, Grade, Sell Price, Status only
+- No edit, no delete, no financial data
+
+EMPLOYEE SALES FLOW:
+- Same as owner sales flow
+- Discount capped at max set by owner
+- Cannot change sell price beyond discount limit
+
+EMPLOYEE REPAIR UPDATE:
+- Can only change status of assigned repairs
+- Cannot see costs
+
+---
+
+ROUTING:
+/login → Login page
+/owner/dashboard → Owner dashboard
+/owner/inventory → Inventory list
+/owner/inventory/:id → Device detail
+/owner/intake → Device intake form
+/owner/sales → Sales flow
+/owner/repairs → Repairs
+/owner/analytics → Analytics
+/owner/employees → Employee management
+/owner/settings → Settings
+/employee/dashboard → Employee dashboard
+/employee/inventory → Employee inventory view
+/employee/sales → Employee sales flow
+/employee/repairs → Employee repair update
+
+After login, route based on role selected.
+
+---
+
+GENERAL RULES:
+- Every screen must be fully built — no placeholder "coming soon" screens
+- All mock data must feel realistic — Indian names, INR prices, Indian phone models
+- Tables must have minimum 5-8 rows of varied mock data
+- All forms must have proper validation states (error, success, focus)
+- Mobile responsive — must work on 375px width screens
+- Loading states on all data tables (skeleton loaders, not spinners)
+- Empty states designed properly (not just blank)
+- Every interactive element must have hover/active states
+- No console errors
+- Single file per component, clean folder structure
+- App.jsx as entry point with all routing
+
+Build this as a complete, production-ready frontend. This should look indistinguishable from a ₹50L funded startup's product.
